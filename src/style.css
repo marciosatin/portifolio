@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  --font-space: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (max-width: 550px) {
+  :root {
+    scroll-padding-top: 8rem;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 3px;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #02060d;
+}
+
+.font-space {
+  font-family: var(--font-space);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.matrix-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.matrix-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(92, 242, 177, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 242, 177, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.4;
+  mask-image: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent 92%);
+  z-index: -1;
+}
+
+.matrix-panel::after {
+  content: "01001011010100110001100101000110101010100101";
+  position: absolute;
+  top: -18px;
+  right: -50px;
+  transform: rotate(8deg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: rgba(92, 242, 177, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.matrix-reveal {
+  animation: matrixReveal 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.matrix-transition {
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    background-color 260ms ease;
+}
+
+.matrix-transition:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(92, 242, 177, 0.08), 0 0 40px rgba(92, 242, 177, 0.08);
+}
+
+.portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(92, 242, 177, 0.45);
+  border-radius: 1rem;
+  background: #0b1520;
+  box-shadow: 0 0 0 4px rgba(92, 242, 177, 0.06), 0 0 24px rgba(56, 189, 248, 0.16);
+  transition: box-shadow 220ms ease;
+}
+
+.portrait-frame:hover {
+  box-shadow: 0 0 0 4px rgba(92, 242, 177, 0.12), 0 0 32px rgba(56, 189, 248, 0.3);
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 5px, rgba(7, 20, 30, 0.12) 6px);
+  pointer-events: none;
+}
+
+.portrait-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.portrait-pixel {
+  background: #0c1b25;
+  animation: pixelReveal 240ms steps(2, end) both;
+}
+
+.portrait-pixel:nth-child(3n) {
+  background: #13323b;
+}
+
+.portrait-pixel:nth-child(7n) {
+  background: #1b314c;
+}
+
+@keyframes pixelReveal {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+.career-line {
+  position: relative;
+}
+
+.career-stage {
+  position: relative;
+}
+
+.career-stage::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgba(92, 242, 177, 0.75);
+  box-shadow: 0 0 18px rgba(92, 242, 177, 0.45);
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(92,242,177,0.65), rgba(56,189,248,0.65));
+  box-shadow: 0 0 18px rgba(92,242,177,0.25);
+}
+
+.terminal-grid {
+  background-image:
+    linear-gradient(rgba(92, 242, 177, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 242, 177, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes matrixReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(8px);
+  }
+  45% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .matrix-reveal {
+    animation: none;
+  }
+
+  .portrait-pixel {
+    animation: none;
+    opacity: 0;
+  }
+
+  .matrix-transition,
+  .portrait-frame {
+    transition: none;
+  }
+}
