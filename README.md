@@ -1,5 +1,7 @@
 # Marcio Satin — AI Engineer · Software Engineer
 
+[Acessar o portfólio](https://marciosatin.github.io/portifolio/)
+
 Portfólio em português e inglês sobre engenharia de IA, desenvolvimento full stack e arquitetura de sistemas. A interface usa Vue 3, TypeScript, Vite e Tailwind CSS.
 
 ## IA na prática
@@ -33,6 +35,10 @@ npm run preview
 ```
 
 O Vite gera os arquivos estáticos em `dist/`.
+
+## Publicação
+
+A cada push na `main`, o [GitHub Actions](https://github.com/marciosatin/portifolio/actions/workflows/pages.yml) instala as dependências, verifica os tipos e gera o site. Se o build passar, o GitHub Pages publica o conteúdo de `dist/`. Também é possível executar o fluxo manualmente na `main`.
 
 ## Conteúdo
 
