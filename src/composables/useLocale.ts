@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 export type Locale = 'pt' | 'en'
 const locale = ref<Locale>((localStorage.getItem('marcio-locale') as Locale) || 'pt')
 export const professionalTitle = 'AI Engineer · Software Engineer'
+const heroStack = ['Claude · OpenAI', 'PHP · Laravel', 'Node.js · NestJS · TypeScript', 'PostgreSQL · pgvector · Redis', 'Vue.js']
 
 const ui = {
   pt: {
@@ -52,7 +53,7 @@ const ui = {
     heroJourneyLabel: 'Áreas de atuação',
     heroJourney: ['BI com Claude e chamadas de ferramentas', 'Agentes de IA com RAG e MCP', 'Backend e arquitetura de sistemas'],
     heroStackLabel: 'Tecnologias',
-    heroStack: ['Claude · OpenAI', 'PHP · Laravel', 'Node.js · TypeScript', 'PostgreSQL · pgvector · Redis', 'Vue.js'],
+    heroStack,
     portraitAlt: 'Retrato de Marcio Satin',
     portraitLabel: 'Por trás do código',
     portraitRole: professionalTitle,
@@ -107,7 +108,7 @@ const ui = {
     heroJourneyLabel: 'Focus areas',
     heroJourney: ['BI with Claude and tool calling', 'AI agents with RAG and MCP', 'Backend and system design'],
     heroStackLabel: 'Technologies',
-    heroStack: ['Claude · OpenAI', 'PHP · Laravel', 'Node.js · TypeScript', 'PostgreSQL · pgvector · Redis', 'Vue.js'],
+    heroStack,
     portraitAlt: 'Portrait of Marcio Satin',
     portraitLabel: 'Behind the code',
     portraitRole: professionalTitle,
